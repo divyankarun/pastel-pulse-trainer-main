@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Pastel workout theme with soft colors */
+    --background: 240 10% 98%;
+    --foreground: 240 10% 10%;
+
+    /* Pastel color palette */
+    --exercise-green: 142 70% 65%;
+    --rest-orange: 25 90% 65%;
+    --heading-blue: 200 90% 60%;
+    --progress-pink: 315 90% 70%;
+    
+    /* Lighter variants for backgrounds */
+    --exercise-green-dark: 142 60% 40%;
+    --rest-orange-dark: 25 70% 45%;
+    --heading-blue-dark: 200 70% 45%;
+    --progress-pink-dark: 315 70% 45%;
+
+    /* Gradients */
+    --gradient-start: linear-gradient(135deg, hsl(var(--exercise-green)), hsl(var(--rest-orange)));
+    --gradient-exercise: linear-gradient(135deg, hsl(var(--exercise-green)), hsl(var(--exercise-green-dark)));
+    --gradient-rest: linear-gradient(135deg, hsl(var(--rest-orange)), hsl(var(--rest-orange-dark)));
+
+    /* Design system tokens */
+    --card: 240 10% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --primary: 142 70% 65%;
+    --primary-foreground: 240 10% 98%;
+
+    --secondary: 240 10% 90%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 240 10% 95%;
+    --muted-foreground: 240 10% 40%;
+
+    --accent: 200 90% 60%;
+    --accent-foreground: 240 10% 98%;
+
+    --border: 240 10% 85%;
+    --ring: 142 70% 65%;
+
+    --radius: 1rem;
+
+    /* Animations */
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  .dark {
+    /* Dark theme base */
+    --background: 224 14% 10%;
+    --foreground: 0 0% 98%;
+
+    /* Pastel accents remain the same for dark */
+    --exercise-green: 142 70% 65%;
+    --rest-orange: 25 90% 65%;
+    --heading-blue: 200 90% 60%;
+    --progress-pink: 315 90% 70%;
+
+    /* Darker backgrounds for gradients */
+    --exercise-green-dark: 142 60% 40%;
+    --rest-orange-dark: 25 70% 45%;
+    --heading-blue-dark: 200 70% 45%;
+    --progress-pink-dark: 315 70% 45%;
+
+    /* Gradients */
+    --gradient-start: linear-gradient(135deg, hsl(var(--exercise-green)), hsl(var(--rest-orange)));
+    --gradient-exercise: linear-gradient(135deg, hsl(var(--exercise-green)), hsl(var(--exercise-green-dark)));
+    --gradient-rest: linear-gradient(135deg, hsl(var(--rest-orange)), hsl(var(--rest-orange-dark)));
+
+    /* Tokens */
+    --card: 224 14% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --primary: 142 70% 65%;
+    --primary-foreground: 224 14% 12%;
+
+    --secondary: 224 14% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 224 14% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 200 90% 60%;
+    --accent-foreground: 224 14% 12%;
+
+    --border: 224 14% 20%;
+    --ring: 142 70% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-start {
+    background-image: var(--gradient-start);
+  }
+  .bg-gradient-exercise {
+    background-image: var(--gradient-exercise);
+  }
+  .bg-gradient-rest {
+    background-image: var(--gradient-rest);
+  }
+}
